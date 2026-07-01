@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Головна сторінка</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0d0d0d;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        #mainPage {
+            text-align: center;
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        #mainPage.hidden {
+            opacity: 0;
+            transform: scale(0.8);
+            pointer-events: none;
+            position: absolute;
+        }
+
+        .main-title {
+            font-size: 2.5rem;
+            color: #ffffff;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+
+        .main-sub {
+            font-size: 1.2rem;
+            color: #aaaaaa;
+            margin-bottom: 40px;
+        }
+
+        .open-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border: none;
+            color: white;
+            font-size: 1.6rem;
+            font-weight: 700;
+            padding: 18px 50px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 30px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+            letter-spacing: 2px;
+        }
+
+        .open-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(102, 126, 234, 0.6);
+        }
+
+        .open-btn:active {
+            transform: scale(0.95);
+        }
+
+        #penisPage {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.6s ease;
+            background: #0d0d0d;
+        }
+
+        #penisPage.visible {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        #penisCanvas {
+            display: block;
+            margin-bottom: 40px;
+        }
+
+        .back-btn {
+            background: linear-gradient(135deg, #ff4d6d, #ff1e4b);
+            border: none;
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 600;
+            padding: 14px 45px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 30px rgba(255, 29, 75, 0.4);
+            transition: all 0.3s ease;
+            letter-spacing: 2px;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(255, 29, 75, 0.6);
+        }
+
+        .back-btn:active {
+            transform: scale(0.95);
+        }
+
+        .penis-text {
+            color: #ff4d6d;
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-shadow: 0 0 15px rgba(255, 77, 109, 0.5);
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="mainPage">
+        <div class="main-title">🚀 Ласкаво просимо</div>
+        <div class="main-sub">Натисніть кнопку, щоб відкрити сайт</div>
+        <button class="open-btn" id="openBtn">Відкрити сайт</button>
+    </div>
+
+    <div id="penisPage">
+        <canvas id="penisCanvas" width="500" height="500"></canvas>
+        <div class="penis-text">Динахуй</div>
+        <button class="back-btn" id="backBtn" style="margin-top: 25px;">← Назад</button>
+    </div>
+
+    <script>
+        const mainPage = document.getElementById('mainPage');
+        const penisPage = document.getElementById('penisPage');
+        const openBtn = document.getElementById('openBtn');
+        const backBtn = document.getElementById('backBtn');
+        const canvas = document.getElementById('penisCanvas');
+        const ctx = canvas.getContext('2d');
+
+        function drawPenis() {
+            const w = canvas.width;
+            const h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
+
+            const centerX = w / 2;
+            const centerY = h / 2 + 40;
+
+            // --- Стовбур ---
+            const shaftWidth = 50;
+            const shaftHeight = 160;
+            const shaftX = centerX - shaftWidth / 2;
+            const shaftY = centerY - shaftHeight / 2 + 20;
+
+            ctx.save();
+            ctx.shadowColor = '#ff4d6d';
+            ctx.shadowBlur = 30;
+            ctx.fillStyle = '#ff6b8a';
+
+            // Основний стовбур (заокруглений знизу)
+            ctx.beginPath();
+            ctx.moveTo(shaftX, shaftY);
+            ctx.lineTo(shaftX + shaftWidth, shaftY);
+            ctx.lineTo(shaftX + shaftWidth, shaftY + shaftHeight - 20);
+            ctx.quadraticCurveTo(shaftX + shaftWidth, shaftY + shaftHeight, shaftX + shaftWidth / 2 + 15, shaftY + shaftHeight);
+            ctx.quadraticCurveTo(shaftX, shaftY + shaftHeight, shaftX, shaftY + shaftHeight - 20);
+            ctx.closePath();
+            ctx.fill();
+
+            // Світлий відблиск на стовбурі
+            ctx.shadowBlur = 5;
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.15)';
+            ctx.fillRect(shaftX + 8, shaftY + 20, 12, shaftHeight - 50);
+
+            // --- Головка ---
+            const headRadius = 34;
+            const headX = centerX;
+            const headY = shaftY - 5;
+
+            ctx.shadowBlur = 35;
+            ctx.fillStyle = '#ff3355';
+            ctx.beginPath();
+            ctx.ellipse(headX, headY, headRadius, headRadius * 1.1, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Блиск на головці
+            ctx.shadowBlur = 8;
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.2)';
+            ctx.beginPath();
+            ctx.ellipse(headX - 8, headY - 8, 10, 8, -0.3, 0, Math.PI * 2);
+            ctx.fill();
+
+            // --- Яєчка ---
+            ctx.shadowBlur = 25;
+            ctx.fillStyle = '#ff8599';
+
+            // Ліве яєчко
+            ctx.beginPath();
+            ctx.ellipse(centerX - 38, centerY + shaftHeight / 2 + 10, 30, 26, 0.2, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Праве яєчко
+            ctx.beginPath();
+            ctx.ellipse(centerX + 38, centerY + shaftHeight / 2 + 10, 30, 26, -0.2, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.restore();
+
+            // Додатковий контур для чіткості
+            ctx.shadowBlur = 0;
+            ctx.strokeStyle = '#cc2244';
+            ctx.lineWidth = 2;
+
+            // Контур стовбура
+            ctx.beginPath();
+            ctx.moveTo(shaftX, shaftY);
+            ctx.lineTo(shaftX + shaftWidth, shaftY);
+            ctx.lineTo(shaftX + shaftWidth, shaftY + shaftHeight - 20);
+            ctx.quadraticCurveTo(shaftX + shaftWidth, shaftY + shaftHeight, shaftX + shaftWidth / 2 + 15, shaftY + shaftHeight);
+            ctx.quadraticCurveTo(shaftX, shaftY + shaftHeight, shaftX, shaftY + shaftHeight - 20);
+            ctx.closePath();
+            ctx.stroke();
+
+            // Контур головки
+            ctx.beginPath();
+            ctx.ellipse(headX, headY, headRadius, headRadius * 1.1, 0, 0, Math.PI * 2);
+            ctx.stroke();
+        }
+
+        openBtn.addEventListener('click', () => {
+            mainPage.classList.add('hidden');
+            penisPage.classList.add('visible');
+            drawPenis();
+        });
+
+        backBtn.addEventListener('click', () => {
+            penisPage.classList.remove('visible');
+            mainPage.classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
